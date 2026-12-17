@@ -2,11 +2,26 @@
   "type": "module",
   "dependencies": {
     "@google/genai": "^2.32.0",
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
     "groq-sdk": "^1.6.0",
     "openai": "^7.47.0"
   },
   "scripts": {
-    "start": "node --env-file=.env src/index.mjs",
-    "test": "node --test \"tests/*.test.mjs\""
+    "start": "tsx --env-file=.env src/index.ts",
+    "test": "node --import tsx --test \"tests/*.test.ts\"",
+    "test:db": "node --env-file=.env --import tsx --test \"tests/integration/*.test.ts\"",
+    "typecheck": "tsc",
+    "postinstall": "prisma generate",
+    "db:migrate": "prisma migrate dev",
+    "db:seed": "prisma db seed",
+    "rag:demo": "tsx --env-file=.env src/rag-demo.ts",
+    "test:voyage": "node --env-file=.env --import tsx --test \"tests/live/*.test.ts\""
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "prisma": "7.10.1",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2"
   }
 }

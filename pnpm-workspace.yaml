@@ -1,0 +1,6 @@
+allowBuilds:
+  '@google/genai': false
+  '@prisma/engines': true
+  esbuild: true
+  prisma: true
+  protobufjs: false

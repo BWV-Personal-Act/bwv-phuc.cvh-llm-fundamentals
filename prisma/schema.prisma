@@ -1,0 +1,26 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model DocumentChunk {
+  id              BigInt                      @id @default(autoincrement())
+  tenantId        String                      @map("tenant_id")
+  documentId      String                      @map("document_id")
+  documentVersion Int                         @map("document_version")
+  heading         String
+  content         String
+  isActive        Boolean                     @default(true) @map("is_active")
+  // sha256 of the exact text sent to the embedding model; used to skip re-embedding.
+  contentHash     String                      @map("content_hash")
+  embeddingModel  String                      @map("embedding_model")
+  // Prisma has no native vector type: read/write it with $queryRaw / $executeRaw.
+  embedding       Unsupported("vector(1024)")
+
+  @@unique([tenantId, documentId, documentVersion, contentHash])
+  @@map("document_chunks")
+}

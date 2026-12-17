@@ -1,15 +1,19 @@
-import { CUSTOMER_SUPPORT_PROMPT } from "../prompts/customer-support.prompt.mjs";
-import { TokenMonitor } from "./token-monitor.mjs";
+import { CUSTOMER_SUPPORT_PROMPT } from "../prompts/customer-support.prompt.ts";
+import { TokenMonitor } from "./token-monitor.ts";
+import type { ChatMessage, LlmService } from "./llm.service.ts";
 
 export class ConversationService {
-    constructor({ llm, monitor = new TokenMonitor() }) {
+    private llm: LlmService;
+    private history: ChatMessage[] = [];
+    private monitor: TokenMonitor;
+
+    constructor({ llm, monitor = new TokenMonitor() }: { llm: LlmService; monitor?: TokenMonitor }) {
         this.llm = llm;
-        this.history = [];
         this.monitor = monitor;
     }
 
-    async chat(userMessage) {
-        const messages = [
+    async chat(userMessage: string) {
+        const messages: ChatMessage[] = [
             { role: "system", content: CUSTOMER_SUPPORT_PROMPT },
             ...this.history,
             { role: "user", content: userMessage },

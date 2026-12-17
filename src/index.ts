@@ -1,9 +1,9 @@
 import readline from "node:readline/promises";
 import { stdin as input, stdout as output } from "node:process";
-import { ConversationService } from "./services/conversation.service.mjs";
-import { createLlmService } from "./services/llm.service.mjs";
-import { client } from "./config/groq.client.mjs";
-import { logger } from "./utils/logger.mjs";
+import { ConversationService } from "./services/conversation.service.ts";
+import { createLlmService } from "./services/llm.service.ts";
+import { client } from "./config/groq.client.ts";
+import { logger } from "./utils/logger.ts";
 
 const rl = readline.createInterface({
   input,
@@ -55,7 +55,7 @@ Estimated Cost:   ${s.estimatedCost.toFixed(5)}`);
       const { answer } = await conversation.chat(question);
       console.log(`\nAI: ${answer}`);
     } catch (error) {
-      console.error("Chat failed:", error.message);
+      console.error("Chat failed:", (error as Error).message);
     }
   }
 } finally {

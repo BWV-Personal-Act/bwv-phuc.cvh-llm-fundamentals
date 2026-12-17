@@ -1,16 +1,21 @@
-export class TokenMonitor {
-  constructor() {
-    this.stats = {
-      requests: 0,
-      promptTokens: 0,
-      completionTokens: 0,
-      totalTokens: 0,
-      cachedTokens: 0,
-      estimatedCost: 0,
-    };
-  }
+export interface ChatUsage {
+  prompt_tokens?: number;
+  completion_tokens?: number;
+  total_tokens?: number;
+  prompt_tokens_details?: { cached_tokens?: number };
+}
 
-  record(usage) {
+export class TokenMonitor {
+  private stats = {
+    requests: 0,
+    promptTokens: 0,
+    completionTokens: 0,
+    totalTokens: 0,
+    cachedTokens: 0,
+    estimatedCost: 0,
+  };
+
+  record(usage?: ChatUsage) {
     if (!usage) return;
 
     const promptTokens = usage.prompt_tokens ?? 0;

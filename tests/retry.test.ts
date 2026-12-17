@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { withRetry } from "../src/utils/retry.mjs";
+import { withRetry } from "../src/utils/retry.ts";
 
 const fast = { sleepFn: async () => {}, random: () => 1 };
 
@@ -33,13 +33,13 @@ test("does not retry non-retryable errors", async () => {
 });
 
 test("backoff is exponential and jitter is bounded", async () => {
-  const delays = [];
+  const delays: number[] = [];
   await assert.rejects(withRetry(async () => { throw new Error("x"); }, {
     ...fast, baseMs: 100, maxAttempts: 4, onRetry: (e) => delays.push(e.delayMs),
   }));
   assert.deepEqual(delays, [100, 200, 400]);
 
-  const jittered = [];
+  const jittered: number[] = [];
   await assert.rejects(withRetry(async () => { throw new Error("x"); }, {
     ...fast, baseMs: 100, random: () => 0.5, onRetry: (e) => jittered.push(e.delayMs),
   }));
